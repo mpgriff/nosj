@@ -1,4 +1,4 @@
-__version__ = "0.1.4"
+__version__ = "0.1.5"
 
 __all__ = ['nosj']
 
@@ -57,12 +57,12 @@ if TORCH_ENABLED:
         for key,val in other.__dict__.items():
             if isinstance(val, Tensor):
                 exec(f'other.{key} = val.numpy()')
-                if key in other.__annotations__:
+                if key in type(other).__annotations__:
                     torch_keys.append(key)
             elif isinstance(val, List) and len(val)>0 and isinstance(val[0], Tensor):
                 new_list = [x.numpy() for x in val]
                 exec(f'other.{key} = new_list')
-                if key in other.__annotations__:
+                if key in type(other).__annotations__:
                     torch_keys.append(key)
 
         for key,val in other.__dict__.items():
